@@ -27,10 +27,11 @@ const initialView = [F("-27.623"), F("153.153")];
 const initialZoom = 20;
 
 const startingPoint = [F("-27.623500"), F("153.153407")];
-const finalPoint    = [F("-27.618850"), F("153.155566")];
+const finalPoint = [F("-27.620482"), F("153.152651")];
 
-const cacheCoordinates = "S27 37.132 E153 09.333";
-const cacheHint = "Hint: search under the bench.";
+const cachePoint = [F("-27.62045"), F("153.15263")];
+const cacheCoordinates = "S27 37.227 E153 09.158";
+const cacheHint = "Hint: in the middle of the fallen tree.";
 
 const route = [
     startingPoint,
@@ -70,18 +71,7 @@ const route = [
     [F("-27.621050"), F("153.153900")],
     [F("-27.620700"), F("153.153250")],
     [F("-27.620575"), F("153.152978")],
-    [F("-27.620529"), F("153.153044")],
-    [F("-27.620358"), F("153.153168")],
-    [F("-27.620228"), F("153.153388")],
-    [F("-27.620211"), F("153.153632")],
-    [F("-27.620180"), F("153.153887")],
-    [F("-27.619942"), F("153.154560")],
-    [F("-27.619553"), F("153.154630")],
-    [F("-27.619424"), F("153.154705")],
-    [F("-27.619355"), F("153.154839")],
-    [F("-27.619332"), F("153.155120")],
-    [F("-27.619282"), F("153.155220")],
-    [F("-27.619132"), F("153.155273")],
+    [F("-27.620559"), F("153.152769")],
     finalPoint
 ];
 
@@ -110,6 +100,8 @@ L.circle(startingPoint, inRadius, { color: 'red' }).addTo(map);
 if (DEBUG) {
     // Draws the route on the map (only for debugging)
     L.polyline(route, { color: 'red' }).addTo(map);
+    // Draws the cache location (only for debugging)
+    L.circle(cachePoint, inRadius, { color: 'green' }).addTo(map);
 }
 if (DEBUG) {
     // Transform clicks on the map into locationfound events to simulate a player's walk (only for debugging)
