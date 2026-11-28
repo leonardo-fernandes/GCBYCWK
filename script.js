@@ -80,7 +80,7 @@ const outRadius = 30; // Distance outside of which the player is off-route
 const gameOverTimeout = 30; // Seconds to trigger a game over if the player remains off-route
 const gameAbortRadius = 200; // Distance outside of which triggers a game over immediately
 
-const DEBUG = true;
+/*const DEBUG = false;*/
 
 let state = "initial";
 let waypoint = 0;
@@ -97,7 +97,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 L.circle(startingPoint, inRadius, { color: 'red' }).addTo(map);
 
 
-if (DEBUG) {
+/*if (DEBUG) {
     // Draws the route on the map (only for debugging)
     L.polyline(route, { color: 'red' }).addTo(map);
     // Draws the cache location (only for debugging)
@@ -116,7 +116,7 @@ if (DEBUG) {
             lc.options.setView = setView;
         }
     });
-}
+}*/
 
 
 let lc = L.control.locate({
@@ -161,9 +161,9 @@ map.on("locationfound", (e) => {
         waypoint = Math.max(waypoint, routeSlice[0] + nearestPoint.properties.segmentIndex);
 
         setAudioVolume(nearestPoint.properties.pointDistance);
-        if (DEBUG) {
+        /*if (DEBUG) {
             status.textContent = `: ${nearestPoint.properties.pointDistance.toFixed(0)}m`;
-        }
+        }*/
 
         if (waypoint >= route.length - 3) {
             // Only check for final when close to the last waypoint

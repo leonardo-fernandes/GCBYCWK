@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.90.1/L.Control.Locate.min.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost Woods</title>
+</head>
+<body>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.90.1/L.Control.Locate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/7.4.0/turf.min.js"></script>
+
+    <div id="map"></div>
+
+    <dialog class="welcome">
+        <h1>Lost Woods</h1>
+        <main>
+            Walk the safe path through these woods.
+        </main>
+        <p>
+            If you find yourself disoriented, trust your instincts above all else. Wander too far, and you might get lost and have to start over again.
+        </p>
+        <p>
+            <em>This adventure uses your device's GPS and audio. If you are hard of hearing, the waveform will be your guide.</em><br />
+            <em>Please allow access to your precise location, and keep your screen unlocked.</em>
+        </p>
+        <hr />
+        <div>
+            <button id="start">Start</button>
+        </div>
+    </dialog>
+    <dialog class="playing" inert>
+        <p><span id="message"></span><span id="status"></span></p>
+        <canvas id="audio-visualizer"></canvas>
+    </dialog>
+    <dialog class="final">
+        <h1>Congratulations</h1>
+        <p>You can find the cache at:</p>
+        <p class="coordinates"></p>
+        <p class="hint"></p>
+    </dialog>
+    <dialog class="over">
+        <h1>Game Over</h1>
+        <p>Oh no! You got lost in the woods.</p>
+        <hr />
+        <div>
+            <button id="restart">Restart</button>
+        </div>
+    </dialog>
+
+    <!-- Workaround for iOS https://stackoverflow.com/questions/21122418/ios-webaudio-only-works-on-headphones/46839941#46839941 -->
+    <audio id="ios-audio" loop>
+        <source src="./res/250-milliseconds-of-silence.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="./script.js" type="module"></script>
+
+</body>
+</html>
